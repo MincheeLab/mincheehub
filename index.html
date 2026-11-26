@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minchee Hub</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #090d16;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Subtle radial ambient glow behind cards */
+    .ambient-bg {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.06) 0%, transparent 45%);
+    }
+
+    /* Glass card base styling matching Minchee Lab */
+    .hub-card {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.95), rgba(15, 23, 42, 0.85));
+      border: 1px solid #1f2937;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.28s ease;
+    }
+
+    .hub-card:hover,
+    .hub-card:focus-visible {
+      transform: translateY(-6px);
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: 0 20px 40px -15px rgba(16, 185, 129, 0.18), 0 0 0 1px rgba(16, 185, 129, 0.2);
+    }
+
+    /* Custom accent hover for Instagram card */
+    .hub-card-insta:hover,
+    .hub-card-insta:focus-visible {
+      border-color: rgba(244, 114, 182, 0.55);
+      box-shadow: 0 20px 40px -15px rgba(236, 72, 153, 0.18), 0 0 0 1px rgba(244, 114, 182, 0.2);
+    }
+
+    /* Custom accent hover for 3D Printing card */
+    .hub-card-3d:hover,
+    .hub-card-3d:focus-visible {
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 20px 40px -15px rgba(56, 189, 248, 0.18), 0 0 0 1px rgba(56, 189, 248, 0.2);
+    }
+
+    /* Crisp white hexagon frame around the logo */
+    .logo-hex-wrapper {
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+      background-color: #ffffff;
+    }
+
+    .logo-hex-inner {
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+    }
+  </style>
+</head>
+<body class="min-h-screen ambient-bg flex flex-col justify-between p-6 sm:p-10 md:p-14 selection:bg-emerald-500 selection:text-gray-950">
+
+  <div class="max-w-7xl mx-auto w-full">
+    <!-- Top-Left Title & Top-Right Logo Header -->
+    <header class="pb-8 border-b border-gray-800/80 flex flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <!--div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/70 border border-emerald-800/60 text-emerald-400 text-xs font-semibold tracking-wider uppercase mb-3">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Fabrication &amp; Digital Workshop
+        </div -->
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white">
+          Minchee Hub
+        </h1>
+        <p class="text-gray-400 text-sm sm:text-base mt-2 max-w-xl">
+          USJ Fabrication &amp; Digital Prototyping Lab
+        </p>
+      </div>
+
+      <!-- Top Right Corner Logo with Crisp White Hexagon Frame -->
+      <div class="shrink-0 flex items-center justify-end">
+        <div class="logo-hex-wrapper p-[3px] w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 flex items-center justify-center drop-shadow-[0_10px_25px_rgba(255,255,255,0.12)] hover:scale-105 transition-transform duration-300">
+      <!-- Top Right Corner Logo with Single Crisp White Hexagon Ring -->
+      <div class="shrink-0 flex items-center justify-end">
+        <div class="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 flex items-center justify-center drop-shadow-[0_10px_25px_rgba(255,255,255,0.12)] hover:scale-105 transition-transform duration-300">
+          <!-- Matte Black & White Industrial Stencil Hexagon Logo (Single Outer Ring, Half Thinner) -->
+          <svg viewBox="0 0 200 200" class="w-full h-full" aria-label="Minchee Lab Logo">
+            <!-- Single External Matte White Hexagonal Ring (stroke-width halved to 2.75) -->
+            <polygon points="100,8 184,54 184,146 100,192 16,146 16,54" fill="#0b0b0b" stroke="#ffffff" stroke-width="2.75" stroke-linejoin="round"/>
+            <!-- Industrial Stencil Typography: MINCHEE -->
+            <text x="100" y="92" text-anchor="middle" fill="#ffffff" font-family="'Inter', 'Arial Black', sans-serif" font-weight="800" font-size="25" letter-spacing="1.5">MINCHEE</text>
+            <!-- Stencil Cut Lines for Industrial Effect -->
+            <line x1="65" y1="70" x2="65" y2="95" stroke="#0b0b0b" stroke-width="1.8"/>
+            <line x1="88" y1="70" x2="88" y2="95" stroke="#0b0b0b" stroke-width="1.8"/>
+            <line x1="115" y1="70" x2="115" y2="95" stroke="#0b0b0b" stroke-width="1.8"/>
+            <line x1="138" y1="70" x2="138" y2="95" stroke="#0b0b0b" stroke-width="1.8"/>
+            <!-- Expanded Industrial Stencil Typography: LAB -->
+            <text x="100" y="136" text-anchor="middle" fill="#ffffff" font-family="'Inter', 'Arial Black', sans-serif" font-weight="800" font-size="38" letter-spacing="14" dx="7">LAB</text>
+            <line x1="56" y1="104" x2="56" y2="140" stroke="#0b0b0b" stroke-width="2"/>
+            <line x1="100" y1="104" x2="100" y2="140" stroke="#0b0b0b" stroke-width="2"/>
+            <line x1="138" y1="104" x2="138" y2="140" stroke="#0b0b0b" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 3-Box Grid -->
+    <main class="mt-10 md:mt-14">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+
+        <!-- Box 1: 3D Printing Request -->
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScnchM5lcWeViwfCi034wjmCZuv_iIsM20cZ6d5GGd7T0HW6w/viewform"
+           data-title="3D Printing Request"
+           data-url="https://docs.google.com/forms/d/e/1FAIpQLScnchM5lcWeViwfCi034wjmCZuv_iIsM20cZ6d5GGd7T0HW6w/viewform"
+           onclick="handleCardClick(event, this)"
+           class="hub-card hub-card-3d group rounded-3xl p-8 sm:p-10 flex flex-col items-center text-center justify-between min-h-[320px] sm:min-h-[360px] focus:outline-none">
+          
+          <div class="w-full flex justify-end">
+            <span class="text-xs font-semibold uppercase tracking-wider text-sky-400/80 bg-sky-950/60 border border-sky-800/50 px-3 py-1 rounded-full">
+              Print Queue
+            </span>
+          </div>
+
+          <!-- Large Fine-Line 3D Printer / Extruder SVG Icon -->
+          <div class="my-6 p-6 rounded-3xl bg-gray-900/90 border border-gray-800 group-hover:border-sky-500/40 group-hover:bg-sky-950/30 transition-colors duration-300">
+            <svg class="w-20 h-20 sm:w-24 sm:h-24 text-sky-400 group-hover:scale-105 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <!-- Outer Frame -->
+              <path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke-opacity="0.5"/>
+              <!-- Gantry Bar -->
+              <path d="M3 8h18" stroke-width="0.65" stroke-opacity="0.65"/>
+              <!-- Print Head / Nozzle -->
+              <path d="M9 6h6v3l-3 2.5L9 9V6z" fill="currentColor" fill-opacity="0.08"/>
+              <!-- 3D Isometric Cube Being Printed -->
+              <path d="M12 12.5l4 2.2v4.3l-4 2.2-4-2.2v-4.3l4-2.2z" fill="currentColor" fill-opacity="0.08"/>
+              <path d="M12 12.5v4.3m0 0l4-2.1m-4 2.1l-4-2.1" stroke-width="0.65"/>
+              <!-- Build Plate -->
+              <path d="M6 21h12" stroke-width="0.75"/>
+            </svg>
+          </div>
+
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-white group-hover:text-sky-300 transition-colors">
+              3D Printing Request
+            </h2>
+            <p class="text-sm text-gray-400 mt-2 leading-relaxed">
+              Submit STL/OBJ files, select filament materials, and schedule fabrication runs.
+            </p>
+            <div class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-sky-400 group-hover:translate-x-1 transition-transform">
+              <span>Submit Model</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+              </svg>
+            </div>
+          </div>
+        </a>
+
+        <!-- Box 2: Machine Booking -->
+        <a href="https://script.google.com/a/macros/usj.edu.mo/s/AKfycbxQnhOXevPe-PTovwsQ-b7VGEdOhYR36v01Vuw4qPK3JZmDxm_MtDw4qxdxRDo2BGNp/exec"
+           data-title="Machine Booking"
+           data-url="https://script.google.com/a/macros/usj.edu.mo/s/AKfycbxQnhOXevPe-PTovwsQ-b7VGEdOhYR36v01Vuw4qPK3JZmDxm_MtDw4qxdxRDo2BGNp/exec"
+           onclick="handleCardClick(event, this)"
+           class="hub-card group rounded-3xl p-8 sm:p-10 flex flex-col items-center text-center justify-between min-h-[320px] sm:min-h-[360px] focus:outline-none">
+          
+          <div class="w-full flex justify-end">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400/90 bg-emerald-950/70 border border-emerald-800/60 px-3 py-1 rounded-full">
+              Minchee Lab
+            </span>
+          </div>
+
+          <!-- Large Fine-Line Laser Cutter / Precision Machine SVG Icon -->
+          <div class="my-6 p-6 rounded-3xl bg-gray-900/90 border border-gray-800 group-hover:border-emerald-500/40 group-hover:bg-emerald-950/30 transition-colors duration-300">
+            <svg class="w-20 h-20 sm:w-24 sm:h-24 text-emerald-400 group-hover:scale-105 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <!-- Laser Gantry & Head -->
+              <path d="M3 5h18" stroke-width="0.65" stroke-opacity="0.55"/>
+              <rect x="9" y="3" width="6" height="5" rx="1" fill="currentColor" fill-opacity="0.08"/>
+              <path d="M10.5 8h3l-1 2.5h-1L10.5 8z" fill="currentColor" fill-opacity="0.14"/>
+              <!-- Laser Beam -->
+              <path d="M12 10.5v5.5" stroke-width="0.65" stroke-dasharray="1.8 1.4"/>
+              <!-- Spark / Focal Point -->
+              <circle cx="12" cy="16.5" r="0.8" fill="currentColor" stroke="none"/>
+              <path d="M9.5 14.5l1 1m3-1l-1 1" stroke-width="0.65"/>
+              <!-- Material Sheet & Bed -->
+              <path d="M5 17h14l1.5 3.5H3.5L5 17z" fill="currentColor" fill-opacity="0.08"/>
+            </svg>
+          </div>
+
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-white group-hover:text-emerald-300 transition-colors">
+              Machine Booking
+            </h2>
+            <p class="text-sm text-gray-400 mt-2 leading-relaxed">
+              Reserve laser cutters, check real-time slot availability, and view lab open hours.
+            </p>
+            <div class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 group-hover:translate-x-1 transition-transform">
+              <span>Book a Slot</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+              </svg>
+            </div>
+          </div>
+        </a>
+
+        <!-- Box 3: Instagram -->
+        <a href="https://www.instagram.com/dflab_usjmacao?gwpx=dXBnZjN2bXNndWY%3D"
+           target="_blank"
+           rel="noopener noreferrer"
+           data-title="Instagram"
+           data-url="https://www.instagram.com/dflab_usjmacao?gwpx=dXBnZjN2bXNndWY%3D"
+           onclick="handleCardClick(event, this)"
+           class="hub-card hub-card-insta group rounded-3xl p-8 sm:p-10 flex flex-col items-center text-center justify-between min-h-[320px] sm:min-h-[360px] focus:outline-none">
+          
+          <div class="w-full flex justify-end">
+            <span class="text-xs font-semibold uppercase tracking-wider text-pink-400/90 bg-pink-950/60 border border-pink-800/50 px-3 py-1 rounded-full">
+              Community
+            </span>
+          </div>
+
+          <!-- Large Fine-Line Instagram Camera SVG Icon -->
+          <div class="my-6 p-6 rounded-3xl bg-gray-900/90 border border-gray-800 group-hover:border-pink-500/40 group-hover:bg-pink-950/30 transition-colors duration-300">
+            <svg class="w-20 h-20 sm:w-24 sm:h-24 text-pink-400 group-hover:scale-105 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="currentColor" fill-opacity="0.06"/>
+              <circle cx="12" cy="12" r="4.2" stroke-width="0.75" fill="currentColor" fill-opacity="0.08"/>
+              <circle cx="17.5" cy="6.5" r="0.7" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-white group-hover:text-pink-300 transition-colors">
+              Instagram
+            </h2>
+            <p class="text-sm text-gray-400 mt-2 leading-relaxed">
+              Follow @mincheelab for workshop updates, student prototypes, and lab announcements.
+            </p>
+            <div class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-pink-400 group-hover:translate-x-1 transition-transform">
+              <span>Visit Profile</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+              </svg>
+            </div>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Compact Lab Managers Only Section -->
+      <section aria-labelledby="lab-managers-heading" class="mt-10 rounded-2xl bg-gray-900/60 border border-gray-800/90 px-6 py-5 sm:px-8 sm:py-6 backdrop-blur-sm">
+        <div class="flex flex-col gap-4">
+          
+          <!-- Section Header with Ultra-Fine Lock/Shield Icon (Always on Top) -->
+          <div class="flex items-center gap-3">
+            <div class="p-2 rounded-xl bg-gray-950/90 border border-gray-800 text-gray-400">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.75l7.25 3.1v5.65c0 4.75-3.1 9.05-7.25 10.25-4.15-1.2-7.25-5.5-7.25-10.25V5.85L12 2.75z"/>
+                <rect x="9.75" y="11" width="4.5" height="3.75" rx="0.75"/>
+                <path d="M10.75 11V9.5a1.25 1.25 0 0 1 2.5 0V11"/>
+              </svg>
+            </div>
+            <div>
+              <h3 id="lab-managers-heading" class="text-xs font-bold uppercase tracking-widest text-gray-300">
+                Lab Managers Only
+              </h3>
+              <p class="text-xs text-gray-500 mt-0.5">
+                Administrative queues &amp; usage analytics
+              </p>
+            </div>
+          </div>
+
+          <!-- Two Link Boxes Below Header Across All Screen Sizes -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 text-xs sm:text-sm">
+            
+            <!-- Box 1: 3D Printing -->
+            <div class="flex flex-wrap items-center gap-2 bg-gray-950/70 border border-gray-800/80 rounded-xl px-4 py-3">
+              <span class="font-semibold text-sky-400 mr-1">3D Printing:</span>
+              <a href="https://script.google.com/a/macros/usj.edu.mo/s/AKfycbzMisiCLiLKaBVr9aqQjDEB_faxGpU1iuGoTXDhVjKzFXfTTJwt82Z1kHaOVjn1aA/exec?page=dashboard"
+                 data-title="Dashboard"
+                 onclick="handleCardClick(event, this)"
+                 class="text-gray-300 hover:text-white underline decoration-gray-700 hover:decoration-sky-400 underline-offset-4 transition-colors">
+                Dashboard
+              </a>
+              <span class="text-gray-700 select-none">|</span>
+
+              <a href="https://docs.google.com/spreadsheets/d/12OpnboLVrIplUkRF5qDE4uaNJco10rxpFqsQboCVeOc/edit?gid=1128009639#gid=1128009639"
+                 data-title="Printing Requests"
+                 onclick="handleCardClick(event, this)"
+                 class="text-gray-300 hover:text-white underline decoration-gray-700 hover:decoration-sky-400 underline-offset-4 transition-colors">
+                Printing Requests
+              </a>
+              <span class="text-gray-700 select-none">|</span>
+              <a href="https://script.google.com/a/macros/usj.edu.mo/s/AKfycbzMisiCLiLKaBVr9aqQjDEB_faxGpU1iuGoTXDhVjKzFXfTTJwt82Z1kHaOVjn1aA/exec"
+                 data-title="Printing Timer"
+                 onclick="handleCardClick(event, this)"
+                 class="text-gray-300 hover:text-white underline decoration-gray-700 hover:decoration-sky-400 underline-offset-4 transition-colors">
+                Printing Timer
+              </a>
+            </div>
+
+            <!-- Box 2: Machine Booking -->
+            <div class="flex flex-wrap items-center gap-2 bg-gray-950/70 border border-gray-800/80 rounded-xl px-4 py-3">
+              <span class="font-semibold text-emerald-400 mr-1">Machine Booking:</span>
+              <a href="https://script.google.com/a/usj.edu.mo/macros/s/AKfycbxQnhOXevPe-PTovwsQ-b7VGEdOhYR36v01Vuw4qPK3JZmDxm_MtDw4qxdxRDo2BGNp/exec?page=admin"
+                 data-title="Booking Machine Dashboard"
+                 data-url="?page=admin"
+                 onclick="handleCardClick(event, this)"
+                 class="text-gray-300 hover:text-white underline decoration-gray-700 hover:decoration-emerald-400 underline-offset-4 transition-colors">
+                Dashboard
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto w-full mt-14 pt-6 border-t border-gray-800/80 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-gray-500">
+    <span>Minchee Hub &bull; Fabrication &amp; Prototyping Portal</span>
+    <span>Select a service above to continue</span>
+  </footer>
+
+  <!-- Interactive Notification Toast (for placeholder links) -->
+  <div id="toastBanner" class="fixed bottom-6 right-6 max-w-sm bg-gray-900 border border-emerald-500/40 text-gray-100 px-5 py-4 rounded-2xl shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none z-50">
+    <div class="flex items-start gap-3">
+      <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></div>
+      <div>
+        <div id="toastTitle" class="text-sm font-bold text-white">Opening Portal</div>
+        <div id="toastMsg" class="text-xs text-gray-400 mt-0.5">Configure your destination URL in the anchor tag.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let toastTimeout;
+
+    // Handles card clicks cleanly: opens real links or shows a sleek toast if still set to placeholder '#'
+    function handleCardClick(event, element) {
+      const href = element.getAttribute('href');
+      const title = element.getAttribute('data-title');
+
+      if (!href || href.startsWith('#')) {
+        event.preventDefault();
+        showToast(
+          title,
+          `Ready to link! Update the href attribute on "${title}" to point to your live URL.`
+        );
+      }
+    }
+
+    function showToast(title, message) {
+      const toast = document.getElementById('toastBanner');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMsg').textContent = message;
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3600);
+    }
+  </script>
+</body>
+</html>
